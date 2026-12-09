@@ -20,7 +20,7 @@
 $ cat profile.txt
 OS          : Arch Linux | Windows 11
 Education   : LNTU (Cybersecurity & Software Engineering)
-Work        : LNTU 
+Work        : Full-Stack SecDevOps Engineer at Lutsk National Techical University
 Position    : Senior Engineer
 Focus       : Full-Stack Web Development, API Security, Automation
 Mindset     : Clean code, scalable architecture, security first
