@@ -1,7 +1,7 @@
 ![Alex — Software Engineer](profile.svg)
 
 <p align="center">
-  <a href="https://portfolio-ten-jade-6a9g43mlbv.vercel.app/"><strong>Portfolio ↗</strong></a>
+  <a href="https://portfolio-react-v2.vercel.app/"><strong>Portfolio</strong></a>
   &nbsp; · &nbsp;
   <a href="mailto:sashamelnik360@gmail.com">Email</a>
   &nbsp; · &nbsp;
