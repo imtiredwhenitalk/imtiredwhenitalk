@@ -17,13 +17,13 @@
 ### /whoami
 
 ```shell
-$ cat profile.txt
 OS          : Arch Linux | Windows 11
-Education   : LNTU (Cybersecurity & Software Engineering)
-Work        : Full-Stack SecDevOps Engineer at Lutsk National Techical University & Founder & Lead Software Engineer
-Position    : Senior Engineer
-Focus       : Full-Stack Web Development, API Security, Automation
-Mindset     : Clean code, scalable architecture, security first
+Education   : LNTU — Cybersecurity & Software Engineering
+Work        : Lutsk National Technical University | Elyra
+Position    : Senior Engineer | Founder & Lead Software Engineer
+Focus       : Rust Development, Application Security, API Security, Full-Stack Engineering, Security Automation
+Tech        : Rust, TypeScript, React, Tauri, Node.js, Linux, Docker
+Mindset     : Security-first, clean code, scalable architecture, engineering-driven problem solving
 ```
 ### /metrics & activity
 
