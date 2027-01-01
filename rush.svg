@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" font-family="monospace" font-weight="bold" fill="#eafaff">
+<title>Commit Rush</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0d1726"/><stop offset="1" stop-color="#162952"/></linearGradient>
+ <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="14" height="14" rx="3" fill="#396789"/></pattern>
+ <g id="coin" fill="#58fbb5">
+  <rect x="-19" y="-19" width="38" height="38" rx="10" opacity=".16"/>
+  <rect x="-14" y="-14" width="28" height="28" rx="6"/>
+  <path d="M-14 0H14" stroke="#075744" stroke-width="3"/><circle r="6" fill="#075744"/><circle r="3"/>
+ </g>
+ <g id="bug" fill="#ff6386">
+  <path d="M-16 -17L16 17M16 -17L-16 17M-21 0H21" stroke="#ff6386" stroke-width="5"/>
+  <rect x="-14" y="-14" width="28" height="29" rx="9"/>
+  <path d="M-9 -6L-3 -2M9 -6L3 -2" stroke="#4a1235" stroke-width="5"/>
+ </g>
+ <g id="bot">
+  <path d="M-21 -10H-69M-21 0H-99M-21 10H-59" stroke="#38bdf8" stroke-width="4" opacity=".6" stroke-dasharray="18 6"><animate attributeName="stroke-dashoffset" from="0" to="24" dur=".25s" repeatCount="indefinite"/></path>
+  <path d="M-8 -15V-27" stroke="white" stroke-width="4"/><circle cx="-8" cy="-27" r="5" fill="#5eead4"/>
+  <rect x="-26" y="-19" width="50" height="41" rx="13" fill="#bceaff"/>
+  <rect x="-14" y="-13" width="39" height="26" rx="9" fill="#061535"/>
+  <path d="M-3 -5V5M13 -5V5" stroke="#5eead4" stroke-width="5"/>
+  <circle cx="-23" r="8" fill="#38bdf8"/>
+ </g>
+</defs>
+<rect width="1000" height="340" rx="18" fill="url(#sky)"/>
+<path d="M0 316V310h36V287h36V264h36V241h36V218h36V295h36V272h36V249h36V226h36V303h36V280h36V257h36V234h36V211h36V288h36V265h36V242h36V219h36V296h36V273h36V250h36V227h36V304h36V281h36V258h36V235h36V212h36V289h36V322H0Z" fill="url(#grid)" opacity=".32"/>
+<text x="36" y="48" font-size="29" letter-spacing="3">COMMIT <tspan fill="#5eead4">RUSH</tspan></text>
+<text id="hud" x="960" y="46" text-anchor="end" fill="#7dd3fc" font-size="21">● AUTO PLAY</text>
+<path d="M30 74H970M30 154H970M30 234H970M30 314H970" stroke="#45628b" stroke-dasharray="6 8"/>
+<g id="demo">
+ <g>
+  <animateTransform attributeName="transform" type="translate" values="960 0;160 0;-90 0;-90 0" keyTimes="0;.5;.65625;1" begin="-4s" dur="8s" repeatCount="indefinite"/>
+  <use href="#coin" y="114"><animate attributeName="opacity" values="1;0;0" calcMode="discrete" keyTimes="0;.5;1" begin="-4s" dur="8s" repeatCount="indefinite"/></use>
+  <use href="#bug" y="194"/>
+ </g>
+ <g>
+  <animateTransform attributeName="transform" type="translate" values="960 0;160 0;-90 0;-90 0" keyTimes="0;.5;.65625;1" begin="-2s" dur="8s" repeatCount="indefinite"/>
+  <use href="#coin" y="194"><animate attributeName="opacity" values="1;0;0" calcMode="discrete" keyTimes="0;.5;1" begin="-2s" dur="8s" repeatCount="indefinite"/></use>
+  <use href="#bug" y="274"/>
+ </g>
+ <g>
+  <animateTransform attributeName="transform" type="translate" values="960 0;160 0;-90 0;-90 0" keyTimes="0;.5;.65625;1" begin="-0s" dur="8s" repeatCount="indefinite"/>
+  <use href="#coin" y="274"><animate attributeName="opacity" values="1;0;0" calcMode="discrete" keyTimes="0;.5;1" begin="-0s" dur="8s" repeatCount="indefinite"/></use>
+  <use href="#bug" y="114"/>
+ </g>
+ <g>
+  <animateTransform attributeName="transform" type="translate" values="960 0;160 0;-90 0;-90 0" keyTimes="0;.5;.65625;1" begin="-6s" dur="8s" repeatCount="indefinite"/>
+  <use href="#coin" y="194"><animate attributeName="opacity" values="1;0;0" calcMode="discrete" keyTimes="0;.5;1" begin="-6s" dur="8s" repeatCount="indefinite"/></use>
+  <use href="#bug" y="274"/>
+ </g>
+ <use href="#bot" x="160" y="114">
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 80;0 80;0 160;0 160;0 80;0 80;0 0" keyTimes="0;.12;.18;.37;.43;.62;.68;.87;1" dur="8s" repeatCount="indefinite"/>
+ </use>
+</g>
+</svg>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit Rush</title>
+<style>
+body{margin:0;background:#060d19;color:#c4def5;font:16px/1.6 monospace;display:grid;place-items:center;min-height:100svh;text-align:center}
+main{width:min(100%,1100px)}svg{display:block;width:100%;touch-action:manipulation;cursor:pointer}
+button{background:#5eead4;color:#071627;padding:12px 24px;border:0;border-radius:8px;font:bold 16px monospace;cursor:pointer}
+</style>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" font-family="monospace" font-weight="bold" fill="#eafaff">
+<title>Commit Rush</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0d1726"/><stop offset="1" stop-color="#162952"/></linearGradient>
+ <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="14" height="14" rx="3" fill="#396789"/></pattern>
+ <g id="coin" fill="#58fbb5">
+  <rect x="-19" y="-19" width="38" height="38" rx="10" opacity=".16"/>
+  <rect x="-14" y="-14" width="28" height="28" rx="6"/>
+  <path d="M-14 0H14" stroke="#075744" stroke-width="3"/><circle r="6" fill="#075744"/><circle r="3"/>
+ </g>
+ <g id="bug" fill="#ff6386">
+  <path d="M-16 -17L16 17M16 -17L-16 17M-21 0H21" stroke="#ff6386" stroke-width="5"/>
+  <rect x="-14" y="-14" width="28" height="29" rx="9"/>
+  <path d="M-9 -6L-3 -2M9 -6L3 -2" stroke="#4a1235" stroke-width="5"/>
+ </g>
+ <g id="bot">
+  <path d="M-21 -10H-69M-21 0H-99M-21 10H-59" stroke="#38bdf8" stroke-width="4" opacity=".6" stroke-dasharray="18 6"><animate attributeName="stroke-dashoffset" from="0" to="24" dur=".25s" repeatCount="indefinite"/></path>
+  <path d="M-8 -15V-27" stroke="white" stroke-width="4"/><circle cx="-8" cy="-27" r="5" fill="#5eead4"/>
+  <rect x="-26" y="-19" width="50" height="41" rx="13" fill="#bceaff"/>
+  <rect x="-14" y="-13" width="39" height="26" rx="9" fill="#061535"/>
+  <path d="M-3 -5V5M13 -5V5" stroke="#5eead4" stroke-width="5"/>
+  <circle cx="-23" r="8" fill="#38bdf8"/>
+ </g>
+</defs>
+<rect width="1000" height="340" rx="18" fill="url(#sky)"/>
+<path d="M0 316V310h36V287h36V264h36V241h36V218h36V295h36V272h36V249h36V226h36V303h36V280h36V257h36V234h36V211h36V288h36V265h36V242h36V219h36V296h36V273h36V250h36V227h36V304h36V281h36V258h36V235h36V212h36V289h36V322H0Z" fill="url(#grid)" opacity=".32"/>
+<text x="36" y="48" font-size="29" letter-spacing="3">COMMIT <tspan fill="#5eead4">RUSH</tspan></text>
+<text id="hud" x="960" y="46" text-anchor="end" fill="#7dd3fc" font-size="21">● AUTO PLAY</text>
+<path d="M30 74H970M30 154H970M30 234H970M30 314H970" stroke="#45628b" stroke-dasharray="6 8"/>
+<g id="items"></g>
+<use id="player" href="#bot" x="160" y="194"/>
+</svg>
+<p>Tap a lane or use ↑ ↓ · Catch green commits · Avoid pink bugs</p>
+<button>Start game</button>
+</main>
+<script>
+const board=document.querySelector('svg'), button=document.querySelector('button')
+const player=document.querySelector('#player'), items=document.querySelector('#items'), hud=document.querySelector('#hud')
+let lane, score, running=false, last, timer, waves, best=0
+function move(n){
+  lane=Math.max(0,Math.min(2,n))
+  player.setAttribute('y',114+lane*80)
+}
+function start(){
+  if(running)return
+  items.replaceChildren()
+  waves=[]
+  score=timer=0
+  running=true
+  move(1)
+  last=performance.now()
+  button.disabled=true
+  button.textContent='Playing'
+  requestAnimationFrame(frame)
+}
+function spawn(){
+  const green=Math.floor(Math.random()*3), red=(green+1+Math.floor(Math.random()*2))%3
+  const group=document.createElementNS(board.namespaceURI,'g')
+  for(const [name,row] of [['coin',green],['bug',red]]){
+    const icon=document.createElementNS(board.namespaceURI,'use')
+    icon.setAttribute('href','#'+name)
+    icon.setAttribute('y',114+80*row)
+    group.append(icon)
+  }
+  items.append(group)
+  waves.push({group,green,red,x:1020})
+}
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000)
+  last=now
+  const speed=Math.min(680,270+score*12)
+  timer-=speed*dt
+  if(timer<=0){spawn();timer+=400}
+  for(const w of waves){
+    w.x-=speed*dt
+    w.group.setAttribute('transform','translate('+w.x+' 0)')
+    if(Math.abs(w.x-160)<38){
+      if(w.red===lane){
+        running=false
+        button.disabled=false
+        button.textContent='Play again'
+        break
+      }
+      if(w.green===lane){
+        w.green=-1
+        w.group.firstChild.remove()
+        score++
+        best=Math.max(score,best)
+      }
+    }
+    if(w.x < -30)w.group.remove()
+  }
+  waves=waves.filter(w=>w.x>=-30)
+  hud.textContent=(running?'':'GAME OVER  /  ')+'SCORE '+score+'  /  BEST '+best
+  if(running)requestAnimationFrame(frame)
+}
+button.onclick=start
+board.onpointerdown=e=>{
+  const box=board.getBoundingClientRect()
+  if(!running)start()
+  move(Math.floor(((e.clientY-box.top)*340/box.height-74)/80))
+}
+document.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown',' '].includes(e.key))return
+  e.preventDefault()
+  if(!running)start()
+  if(e.key!==' ')move(lane+(e.key==='ArrowDown'?1:-1))
+}
+hud.textContent='PRESS SPACE'
+</script>
+</html>
